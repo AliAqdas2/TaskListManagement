@@ -1,0 +1,374 @@
+/* Minimalist Task Item */
+.task-item-minimalist {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.task-item-minimalist:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.task-item-minimalist.completed {
+  opacity: 0.6;
+}
+
+.task-content-minimalist {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1;
+}
+
+.task-checkbox-minimalist {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.task-text-minimalist {
+  flex: 1;
+}
+
+.task-title-minimalist {
+  font-size: 1rem;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+}
+
+.task-item-minimalist.completed .task-title-minimalist {
+  text-decoration: line-through;
+  color: #7f8c8d;
+}
+
+.task-description-minimalist {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  margin-top: 0.25rem;
+}
+
+.task-delete-minimalist {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #e74c3c;
+  font-size: 1.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-delete-minimalist:hover {
+  background: #fee;
+  color: #c0392b;
+}
+
+/* Engaging Task Item */
+.task-item-engaging {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item-engaging::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #667eea;
+  transition: width 0.3s ease;
+}
+
+.task-item-engaging.priority-low::before {
+  background: #48bb78;
+}
+
+.task-item-engaging.priority-medium::before {
+  background: #ed8936;
+}
+
+.task-item-engaging.priority-high::before {
+  background: #e53e3e;
+}
+
+.task-item-engaging:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.task-item-engaging.completed {
+  opacity: 0.7;
+}
+
+.task-item-engaging.completed .task-title-engaging {
+  text-decoration: line-through;
+}
+
+.task-checkbox-wrapper {
+  position: relative;
+  margin-top: 2px;
+}
+
+.task-checkbox-engaging {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.task-checkbox-engaging:checked + .checkbox-label {
+  background: #667eea;
+  border-color: transparent;
+}
+
+.checkbox-label::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+
+.task-checkbox-engaging:checked + .checkbox-label::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.task-content-engaging {
+  flex: 1;
+  cursor: pointer;
+}
+
+.task-title-engaging {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.task-description-engaging {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.task-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.priority-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priority-badge.priority-low {
+  background: rgba(132, 250, 176, 0.3);
+  color: #84fab0;
+}
+
+.priority-badge.priority-medium {
+  background: rgba(250, 112, 154, 0.3);
+  color: #fa709a;
+}
+
+.priority-badge.priority-high {
+  background: rgba(245, 87, 108, 0.3);
+  color: #f5576c;
+}
+
+.completed-date {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.task-edit-btn,
+.task-delete-engaging {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.task-delete-engaging:hover {
+  background: rgba(245, 87, 108, 0.3);
+  transform: scale(1.1);
+}
+
+/* Edit Mode */
+.task-item-engaging.editing {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.edit-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.edit-input,
+.edit-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.edit-input::placeholder,
+.edit-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.edit-input:focus,
+.edit-textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.edit-priority {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.edit-priority-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+}
+
+.edit-priority-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.edit-priority-btn.active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.edit-save,
+.edit-cancel {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.edit-save {
+  background: #667eea;
+  color: #ffffff;
+}
+
+.edit-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.edit-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.edit-cancel:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+  .task-item-minimalist,
+  .task-item-engaging {
+    padding: 1rem;
+  }
+
+  .task-actions {
+    flex-direction: column;
+  }
+
+  .task-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
